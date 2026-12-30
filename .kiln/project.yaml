@@ -4,15 +4,28 @@
 #
 # Commands inherited from the packs (override any of them under `commands`):
 # Packs were detected automatically; review them before trusting.
+# Kiln project profile. Commit this file.
+# Kiln runs the commands below on your machine, so it asks you to trust this file
+# again every time it changes. Commands are argv lists, never shell strings.
+#
+# Commands inherited from the packs (override any of them under `commands`):
+# Packs were detected automatically; review them before trusting.
+
 name: KilnTest
 packs:
-  - org/baseline
-  - method/standard
-commands: {}
+    - org/baseline
+    - stack/vue-ts-node
+    - arch/express
+    - method/standard
+commands:
+    build: [npm, run, build, --workspace=client]
+    server-check: [node, --check, server/index.js]
+quality: [build, server-check]
 context:
-  - README.md
-denyWrite: []
+    - README.md
 sandbox:
-  copyUntracked: []
-  setup: []
-budgets: {}
+    setup:
+        - [npm, install]
+budgets:
+    perRunUsd: 1
+    perSandboxUsd: 5
