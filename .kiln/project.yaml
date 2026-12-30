@@ -4,6 +4,12 @@
 #
 # Commands inherited from the packs (override any of them under `commands`):
 # Packs were detected automatically; review them before trusting.
+# Kiln project profile. Commit this file.
+# Kiln runs the commands below on your machine, so it asks you to trust this file
+# again every time it changes. Commands are argv lists, never shell strings.
+#
+# Commands inherited from the packs (override any of them under `commands`):
+# Packs were detected automatically; review them before trusting.
 
 name: KilnTest
 packs:
